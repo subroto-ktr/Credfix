@@ -1,0 +1,26 @@
+{
+  "storage": {
+    "type": "flat",
+    "params": {
+      "rate_per_unit": "0.02"
+    }
+  },
+  "compute": {
+    "type": "tiered",
+    "params": {
+      "tiers": [
+        { "upto": "100", "rate": "0.10" },
+        { "upto": "1000", "rate": "0.08" },
+        { "upto": null, "rate": "0.05" }
+      ]
+    }
+  },
+  "api-calls": {
+    "type": "subscription_overage",
+    "params": {
+      "base_fee": "50.00",
+      "included_quantity": "1000000",
+      "overage_rate": "0.001"
+    }
+  }
+}
